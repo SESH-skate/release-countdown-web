@@ -1,0 +1,4 @@
+# Netlify に Git 連携 or CLI でデプロイすると https://xxxx.netlify.app の公開リンクが付きます
+[build]
+  command = "npm run build"
+  publish = "dist"

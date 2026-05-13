@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SESH skate リリースまで</title>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <p class="eyebrow">カウントダウン</p>
+        <h1>SESH skate リリースまで</h1>
+        <div id="countdown" class="countdown" aria-live="polite">読み込み中…</div>
+      </header>
+
+      <section class="card">
+        <h2>WAITING NOW</h2>
+        <p id="total-visits" class="big-num">—</p>
+        <p class="fine">DROPを待ってる人数</p>
+      </section>
+
+      <section class="card">
+        <h2>SESH talk</h2>
+        <p id="status" class="status" role="status"></p>
+        <form id="post-form">
+          <label class="sr-only" for="post-author-name">名前</label>
+          <input
+            type="text"
+            id="post-author-name"
+            name="author_name"
+            maxlength="32"
+            autocomplete="nickname"
+            placeholder="名前"
+            class="post-author-input"
+          />
+          <label class="sr-only" for="post-body">メッセージを残す</label>
+          <textarea
+            id="post-body"
+            name="body"
+            maxlength="200"
+            rows="3"
+            placeholder="メッセージを残す"
+          ></textarea>
+          <div class="form-row">
+            <span id="char-count" class="muted">0 / 200</span>
+            <button type="submit" id="submit-btn">SEND</button>
+          </div>
+        </form>
+        <div id="posts" class="posts"></div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
