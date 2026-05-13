@@ -1,4 +1,18 @@
-# Netlify に Git 連携 or CLI でデプロイすると https://xxxx.netlify.app の公開リンクが付きます
+# Netlify（GitHub 連携時もこのファイルがそのまま使われます）
+# サイト設定 → Environment variables で次を登録してください（Production にチェック）:
+#   VITE_SUPABASE_URL      … Supabase のプロジェクト URL（末尾に /rest/v1/ は付けない）
+#   VITE_SUPABASE_ANON_KEY … anon（公開）キー
+#   VITE_RELEASE_AT        … 例: 2026-05-21T20:00:00+09:00
+
 [build]
   command = "npm run build"
   publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# シングルページのフォールバック（ビルド済みの実ファイルは優先されます）
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
